@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunDock | Solar Charging Pods</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">☀️ SunDock</div>
+    <button onclick="toggleDarkMode()" class="dark-btn">
+        🌙
+    </button>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#pods">Find a Pod</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="charging.html">QR Charge</a>
+        <a href="map.html">Map</a>
+        <a href="payment.html">Pricing</a>
+        <a href="#sustainability">Impact</a>
+        <a href="#about">About</a>
+
+        <a href="login.html">Login</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">Solar-Powered Charging Stations for the UAE</span>
+
+        <h1>Charge up. Cool down. Stay connected.</h1>
+
+        <p>
+            SunDock is a smart solar charging pod designed for outdoor public spaces,
+            giving users fast charging, shaded seating, cooling, and real-time pod availability.
+        </p>
+
+        <a href="map.html" class="btn primary">Find Nearest Pod</a>
+        <a href="charging.html" class="btn secondary">Start QR Charging</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="images/Image (2).jpeg" alt="SunDock Pod">
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <h2 id="podsCount">25</h2>
+        <p>Active Pods</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="usersCount">1240</h2>
+        <p>Users Served</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="energyCount">5600</h2>
+        <p>kWh Generated</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="co2Count">2300</h2>
+        <p>kg CO₂ Saved</p>
+    </div>
+</section>
+
+<section class="section" id="pods">
+    <div class="section-title">
+        <h2>Find a SunDock Pod</h2>
+        <p>Live demo of pod locations and availability.</p>
+    </div>
+
+    <div class="pod-grid">
+        <div class="pod-card available">
+            <h3>ADU Main Campus</h3>
+            <p>6 free ports</p>
+            <span>Available</span>
+        </div>
+
+        <div class="pod-card busy">
+            <h3>Corniche Beach</h3>
+            <p>0 free ports</p>
+            <span>Busy</span>
+        </div>
+
+        <div class="pod-card warning">
+            <h3>Yas Island</h3>
+            <p>2 free ports</p>
+            <span>Almost Full</span>
+        </div>
+
+        <div class="pod-card available">
+            <h3>Marina Mall</h3>
+            <p>5 free ports</p>
+            <span>Available</span>
+        </div>
+    </div>
+</section>
+
+<section class="section dashboard" id="dashboard">
+    <div class="section-title">
+        <h2>Live Pod Dashboard</h2>
+        <p>Real-time smart-city monitoring system.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dash-box">
+            <h3>Free Ports</h3>
+            <strong id="freePorts">6 / 8</strong>
+        </div>
+
+        <div class="dash-box">
+            <h3>Waiting Time</h3>
+            <strong id="waitTime">0 min</strong>
+        </div>
+
+        <div class="dash-box">
+            <h3>Pod Temperature</h3>
+            <strong id="temperature">24°C</strong>
+        </div>
+
+        <div class="dash-box">
+            <h3>Occupancy</h3>
+            <strong id="occupancy">25%</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section qr-section" id="qr">
+    <div class="qr-card">
+        <div>
+            <h2>QR-Based Charging</h2>
+
+            <p>
+                Users scan the QR code on the pod and start charging instantly.
+                No app download required.
+            </p>
+
+            <button onclick="startCharging()" class="btn primary">Simulate QR Scan</button>
+            <button onclick="emergencyCharge()" class="btn emergency">Emergency Charge</button>
+        </div>
+
+        <div class="phone-demo">
+            <div class="phone-screen">
+                <h3>SunDock Session</h3>
+                <p id="sessionStatus">Scan QR to begin</p>
+                <h1 id="batteryLevel">2%</h1>
+                <p id="sessionTimer">00:00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section map-section" id="map-preview">
+    <div class="section-title">
+        <h2>Interactive Pod Map</h2>
+        <p>View real SunDock locations and live availability.</p>
+    </div>
+
+    <div class="map-preview-card">
+        <h3>🗺️ Open Live Pod Map</h3>
+        <p>Check ADU, Corniche, Yas Island, and Marina Mall pod status.</p>
+        <a href="map.html" class="btn primary">Open Map</a>
+    </div>
+</section>
+
+    
+
+<section class="section pricing" id="pricing">
+  <div class="price-grid">
+    <div class="price-card">
+        <h3>Pay Per Use</h3>
+        <h2>AED 3</h2>
+        <p>Per charging session</p>
+    </div>
+
+    <div class="price-card highlighted">
+        <h3>Student Plan</h3>
+        <h2>AED 19</h2>
+        <p>Monthly subscription</p>
+    </div>
+
+    <div class="price-card">
+        <h3>Tourist Pass</h3>
+        <h2>AED 25</h2>
+        <p>3-day unlimited access</p>
+    </div>
+</div>
+</section>
+
+<section class="section sustainability" id="sustainability">
+    <div class="section-title">
+        <h2>Sustainability Impact</h2>
+        <p>Turning UAE sunlight into clean public charging.</p>
+    </div>
+
+    <div class="impact-grid">
+        <div>
+            <h3>Solar Energy</h3>
+            <p>5,600 kWh generated</p>
+        </div>
+
+        <div>
+            <h3>Charging Sessions</h3>
+            <p>1,240 successful sessions</p>
+        </div>
+
+        <div>
+            <h3>CO₂ Saved</h3>
+            <p>2,300 kg emissions avoided</p>
+        </div>
+    </div>
+</section>
+
+<section class="section reviews">
+    <div class="section-title">
+        <h2>Customer Reviews</h2>
+        <p>What users would say after using SunDock.</p>
+    </div>
+
+    <div class="review-grid">
+        <div class="review-card">
+            <h3>★★★★★</h3>
+            <p>“Perfect for campus. I can charge my phone and sit in the shade.”</p>
+            <strong>ADU Student</strong>
+        </div>
+
+        <div class="review-card">
+            <h3>★★★★★</h3>
+            <p>“Very useful for tourists using maps all day.”</p>
+            <strong>Visitor</strong>
+        </div>
+
+        <div class="review-card">
+            <h3>★★★★☆</h3>
+            <p>“The emergency charge feature is the best part.”</p>
+            <strong>Public User</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="section-title">
+        <h2>About SunDock</h2>
+        <p>Our mission is to keep people connected in UAE outdoor spaces.</p>
+    </div>
+
+    <div class="about-box">
+        <p>
+            SunDock is a solar-powered, climate-cooled charging pod designed for parks,
+            campuses, beaches, malls, and smart-city locations. It combines clean energy,
+            public comfort, fast charging, QR access, and real-time availability in one system.
+        </p>
+    </div>
+</section>
+
+<section class="section sponsors">
+    <div class="section-title">
+        <h2>Sponsors & Partners</h2>
+        <p>Potential smart-city partners for future expansion.</p>
+    </div>
+
+    <div class="sponsor-grid">
+        <div>e&</div>
+        <div>du</div>
+        <div>ADU</div>
+        <div>Smart Abu Dhabi</div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <h2>☀️ SunDock</h2>
+            <p>
+                Solar-powered charging pods for public spaces in the UAE.
+                Charge up. Cool down. Stay connected.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="map.html">Map</a>
+            <a href="charging.html">Charging</a>
+            <a href="payment.html">Pricing</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Locations</h3>
+            <p>ADU Campus</p>
+            <p>Corniche Beach</p>
+            <p>Yas Island</p>
+            <p>Marina Mall</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>support@sundock.ae</p>
+            <p>Abu Dhabi, UAE</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 SunDock. Smart solar charging for the UAE.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

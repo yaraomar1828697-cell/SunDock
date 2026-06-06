@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SunDock Payment</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    background:#f4f8fc;
+}
+
+.header{
+    background:#0d2f66;
+    color:white;
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.payment-page{
+    padding:60px;
+}
+
+.payment-page h1{
+    color:#0d2f66;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.payment-page > p{
+    text-align:center;
+    margin-bottom:45px;
+    font-size:18px;
+}
+
+.plan-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.plan-card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    cursor:pointer;
+    border:3px solid transparent;
+}
+
+.plan-card:hover{
+    border-color:#ffb400;
+    transform:translateY(-5px);
+}
+
+.plan-card h2{
+    color:#0d2f66;
+}
+
+.plan-card h1{
+    color:#ffb400;
+    font-size:48px;
+}
+
+.selected{
+    border-color:#0d2f66;
+}
+
+.method-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:900px;
+    margin:0 auto 40px;
+}
+
+.method-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    border:3px solid transparent;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.method-card h2{
+    font-size:38px;
+}
+
+.method-card.active{
+    border-color:#ffb400;
+}
+
+.payment-box{
+    background:white;
+    max-width:650px;
+    margin:auto;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.payment-box input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-size:16px;
+}
+
+.pay-btn{
+    width:100%;
+    background:#ffb400;
+    border:none;
+    padding:16px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.success{
+    margin-top:20px;
+    text-align:center;
+    color:#22c55e;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.hidden{
+    display:none;
+}
+
+.coin-box{
+    text-align:center;
+    padding:20px;
+}
+
+.coin-slot{
+    width:220px;
+    height:90px;
+    background:#0d2f66;
+    border-radius:20px;
+    margin:20px auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#ffb400;
+    font-size:45px;
+    box-shadow:inset 0 0 15px rgba(0,0,0,.4);
+}
+
+.coin-buttons{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+.coin-buttons button{
+    background:#ffb400;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.wallet-box{
+    text-align:center;
+    padding:20px;
+}
+
+.wallet-balance{
+    font-size:42px;
+    color:#0d2f66;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+@media(max-width:900px){
+    .plan-grid,
+    .method-grid{
+        grid-template-columns:1fr;
+    }
+
+    .payment-page{
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>💳 SunDock Payment</h2>
+
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="map.html">Map</a>
+        <a href="charging.html">Charging</a>
+        <a href="index.html">Home</a>
+    </div>
+</div>
+
+<div class="payment-page">
+
+    <h1>Choose Your Charging Plan</h1>
+    <p>Flexible options for students, tourists, and public users.</p>
+
+    <div class="plan-grid">
+
+        <div class="plan-card" onclick="selectPlan(this, 'Pay Per Use - AED 3', 3)">
+            <h2>Pay Per Use</h2>
+            <h1>AED 3</h1>
+            <p>Single charging session</p>
+        </div>
+
+        <div class="plan-card selected" onclick="selectPlan(this, 'Student Plan - AED 19', 19)">
+            <h2>Student Plan</h2>
+            <h1>AED 19</h1>
+            <p>Monthly subscription</p>
+        </div>
+
+        <div class="plan-card" onclick="selectPlan(this, 'Tourist Pass - AED 25', 25)">
+            <h2>Tourist Pass</h2>
+            <h1>AED 25</h1>
+            <p>3-day unlimited access</p>
+        </div>
+
+    </div>
+
+    <h1>Payment Method</h1>
+    <p>Select how the user will pay at the SunDock station.</p>
+
+    <div class="method-grid">
+
+        <div class="method-card active" onclick="selectMethod('card', this)">
+            <h2>💳</h2>
+            <h3>Card Payment</h3>
+            <p>Visa / Mastercard</p>
+        </div>
+
+        <div class="method-card" onclick="selectMethod('coin', this)">
+            <h2>🪙</h2>
+            <h3>Coin Slot</h3>
+            <p>Physical payment option</p>
+        </div>
+
+        <div class="method-card" onclick="selectMethod('wallet', this)">
+            <h2>📱</h2>
+            <h3>Digital Wallet</h3>
+            <p>App balance / mobile pay</p>
+        </div>
+
+    </div>
+
+    <div class="payment-box">
+
+        <h2 id="selectedPlan">Selected: Student Plan - AED 19</h2>
+        <br>
+
+        <div id="cardSection">
+            <input type="text" placeholder="Cardholder Name">
+            <input type="text" placeholder="Card Number">
+            <input type="text" placeholder="Expiry Date">
+            <input type="text" placeholder="CVV">
+
+            <button class="pay-btn" onclick="payNow('Card payment successful. Charging access activated.')">
+                Pay by Card
+            </button>
+        </div>
+
+        <div id="coinSection" class="hidden">
+            <div class="coin-box">
+                <h2>Coin Slot Payment</h2>
+                <p>Insert coins until the selected amount is reached.</p>
+
+                <div class="coin-slot">🪙</div>
+
+                <h3>Inserted: AED <span id="coinAmount">0</span></h3>
+                <p>Required: AED <span id="requiredAmount">19</span></p>
+
+                <div class="coin-buttons">
+                    <button onclick="insertCoin(1)">Insert AED 1</button>
+                    <button onclick="insertCoin(5)">Insert AED 5</button>
+                    <button onclick="insertCoin(10)">Insert AED 10</button>
+                </div>
+
+                <button class="pay-btn" onclick="checkCoins()">Confirm Coin Payment</button>
+            </div>
+        </div>
+
+        <div id="walletSection" class="hidden">
+            <div class="wallet-box">
+                <h2>Digital Wallet</h2>
+                <p>Current wallet balance:</p>
+
+                <div class="wallet-balance">AED 50</div>
+
+                <button class="pay-btn" onclick="payNow('Wallet payment successful. Charging access activated.')">
+                    Pay from Wallet
+                </button>
+            </div>
+        </div>
+
+        <div class="success" id="paymentMessage"></div>
+
+    </div>
+
+</div>
+
+<script>
+let selectedPrice = 19;
+let insertedCoins = 0;
+
+function selectPlan(card, plan, price){
+    let cards = document.querySelectorAll(".plan-card");
+    cards.forEach(c => c.classList.remove("selected"));
+
+    card.classList.add("selected");
+
+    selectedPrice = price;
+    insertedCoins = 0;
+
+    document.getElementById("selectedPlan").innerText = "Selected: " + plan;
+    document.getElementById("requiredAmount").innerText = selectedPrice;
+    document.getElementById("coinAmount").innerText = insertedCoins;
+    document.getElementById("paymentMessage").innerText = "";
+}
+
+function selectMethod(method, card){
+    let methods = document.querySelectorAll(".method-card");
+    methods.forEach(m => m.classList.remove("active"));
+    card.classList.add("active");
+
+    document.getElementById("cardSection").classList.add("hidden");
+    document.getElementById("coinSection").classList.add("hidden");
+    document.getElementById("walletSection").classList.add("hidden");
+
+    if(method === "card"){
+        document.getElementById("cardSection").classList.remove("hidden");
+    }
+
+    if(method === "coin"){
+        document.getElementById("coinSection").classList.remove("hidden");
+    }
+
+    if(method === "wallet"){
+        document.getElementById("walletSection").classList.remove("hidden");
+    }
+
+    document.getElementById("paymentMessage").innerText = "";
+}
+
+function insertCoin(amount){
+    insertedCoins += amount;
+    document.getElementById("coinAmount").innerText = insertedCoins;
+}
+
+function checkCoins(){
+    if(insertedCoins >= selectedPrice){
+        document.getElementById("paymentMessage").style.color = "#22c55e";
+        document.getElementById("paymentMessage").innerText =
+        "Coin payment successful. Charging access activated.";
+    } else {
+        document.getElementById("paymentMessage").style.color = "#ef4444";
+        document.getElementById("paymentMessage").innerText =
+        "Please insert AED " + (selectedPrice - insertedCoins) + " more.";
+    }
+}
+
+function payNow(message){
+    document.getElementById("paymentMessage").style.color = "#22c55e";
+    document.getElementById("paymentMessage").innerText = message;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SunDock Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    background:#f4f8fc;
+}
+
+.dashboard-header{
+    background:#0d2f66;
+    color:white;
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.dashboard-header a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.welcome{
+    padding:50px;
+}
+
+.welcome-card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.welcome-card h1{
+    color:#0d2f66;
+}
+
+.quick-actions{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:25px;
+}
+
+.action-card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.action-card h2{
+    font-size:40px;
+}
+
+.action-card h3{
+    margin-top:15px;
+    color:#0d2f66;
+}
+
+.action-card a{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    background:#ffb400;
+    color:black;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.stats-grid{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.stat-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.stat-box h1{
+    color:#0d2f66;
+    font-size:42px;
+}
+
+.membership{
+    margin-top:40px;
+    background:#0d2f66;
+    color:white;
+    padding:35px;
+    border-radius:20px;
+}
+
+@media(max-width:900px){
+    .quick-actions,
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-header">
+    <h2>☀️ SunDock Dashboard</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="map.html">Map</a>
+        <a href="charging.html">Charging</a>
+        <a href="payment.html">Payment</a>
+    </div>
+</div>
+
+<div class="welcome">
+
+    <div class="welcome-card">
+        <h1>Welcome Back, User</h1>
+        <p>
+            Manage charging sessions, memberships, and locate available SunDock stations.
+        </p>
+    </div>
+
+    <div class="quick-actions">
+
+        <div class="action-card">
+            <h2>🗺️</h2>
+            <h3>Find Pod</h3>
+            <a href="map.html">Open Map</a>
+        </div>
+
+        <div class="action-card">
+            <h2>⚡</h2>
+            <h3>Start Charging</h3>
+            <a href="charging.html">Charge</a>
+        </div>
+
+        <div class="action-card">
+            <h2>💳</h2>
+            <h3>Payment</h3>
+            <a href="payment.html">Pay</a>
+        </div>
+
+        <div class="action-card">
+            <h2>👤</h2>
+            <h3>Profile</h3>
+            <a href="profile.html">View</a>
+        </div>
+
+        <div class="action-card">
+            <h2>⚙️</h2>
+            <h3>Admin Panel</h3>
+            <a href="admin.html">Open</a>
+        </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+            <h1 id="sessions">24</h1>
+            <p>Charging Sessions</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 id="energyUsed">560</h1>
+            <p>kWh Used</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 id="co2Saved">1.2T</h1>
+            <p>CO₂ Saved</p>
+        </div>
+
+        <div class="stat-box">
+            <h1 id="satisfaction">92%</h1>
+            <p>User Satisfaction</p>
+        </div>
+
+    </div>
+
+    <div class="membership">
+        <h2>Premium Student Membership</h2>
+        <p>Status: Active</p>
+        <p>Monthly Unlimited Charging Access</p>
+        <p>Expires: 31 Dec 2026</p>
+    </div>
+
+</div>
+
+<script>
+setInterval(() => {
+    document.getElementById("sessions").innerHTML =
+    24 + Math.floor(Math.random()*5);
+
+    document.getElementById("energyUsed").innerHTML =
+    560 + Math.floor(Math.random()*20);
+
+    document.getElementById("co2Saved").innerHTML =
+    (1.2 + Math.random()*0.3).toFixed(1) + "T";
+
+    document.getElementById("satisfaction").innerHTML =
+    (90 + Math.floor(Math.random()*8)) + "%";
+}, 4000);
+</script>
+
+</body>
+</html>

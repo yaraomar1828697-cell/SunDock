@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SunDock Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.login-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0d2f66,#17489c);
+    padding:30px;
+}
+
+.login-card{
+    background:white;
+    width:480px;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.login-card h1{
+    color:#0d2f66;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.login-card p{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.tabs{
+    display:flex;
+    margin-bottom:25px;
+    background:#f3f7fb;
+    border-radius:14px;
+    padding:6px;
+}
+
+.tabs button{
+    flex:1;
+    border:none;
+    padding:13px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    background:transparent;
+}
+
+.tabs button.active{
+    background:#ffb400;
+}
+
+.form-section input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:16px;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#ffb400;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.quick-links{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.quick-links a{
+    background:#f3f7fb;
+    color:#0d2f66;
+    text-decoration:none;
+    text-align:center;
+    padding:12px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.back-home{
+    text-align:center;
+    margin-top:20px;
+}
+
+.back-home a{
+    color:#0d2f66;
+    text-decoration:none;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <h1>☀️ SunDock</h1>
+        <p>Access your smart charging account</p>
+
+        <div class="tabs">
+            <button class="active" id="loginTab" onclick="showLogin()">Login</button>
+            <button id="registerTab" onclick="showRegister()">Register</button>
+        </div>
+
+        <div id="loginForm" class="form-section">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Password">
+
+            <button class="login-btn" onclick="window.location.href='dashboard.html'">
+                Login
+            </button>
+        </div>
+
+        <div id="registerForm" class="form-section hidden">
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Create Password">
+            <input type="text" placeholder="Student ID / Visitor ID">
+
+            <button class="login-btn" onclick="window.location.href='dashboard.html'">
+                Create Account
+            </button>
+        </div>
+
+        <div class="quick-links">
+            <a href="profile.html">User Profile</a>
+            <a href="admin.html">Admin Demo</a>
+        </div>
+
+        <div class="back-home">
+            <a href="index.html">← Back to Homepage</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showLogin(){
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+}
+
+function showRegister(){
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("hidden");
+
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+}
+</script>
+
+</body>
+</html>

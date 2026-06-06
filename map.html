@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SunDock Map</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+body{
+    background:#f4f8fc;
+}
+
+.page-header{
+    background:#0d2f66;
+    color:white;
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.page-header a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.map-page{
+    padding:50px;
+}
+
+.map-page h1{
+    color:#0d2f66;
+    margin-bottom:10px;
+}
+
+#realMap{
+    height:600px;
+    width:100%;
+    border-radius:25px;
+    margin-top:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.location-list{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.location-card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.location-card h3{
+    color:#0d2f66;
+}
+
+.available{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.busy{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+
+@media(max-width:900px){
+    .page-header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    .map-page{
+        padding:30px;
+    }
+
+    .location-list{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-header">
+    <h2>☀️ SunDock Map</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="charging.html">Charging</a>
+        <a href="payment.html">Payment</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</div>
+
+<div class="map-page">
+
+    <h1>Find the Nearest SunDock Pod</h1>
+    <p>View live pod availability across Abu Dhabi.</p>
+
+    <div id="realMap"></div>
+
+    <div class="location-list">
+
+        <div class="location-card">
+            <h3>ADU Main Campus</h3>
+            <p>6 free ports</p>
+            <p class="available">Available</p>
+            <a class="btn primary" href="charging.html">Start Charging</a>
+        </div>
+
+        <div class="location-card">
+            <h3>Corniche Beach</h3>
+            <p>0 free ports</p>
+            <p class="busy">Busy</p>
+        </div>
+
+        <div class="location-card">
+            <h3>Yas Island</h3>
+            <p>2 free ports</p>
+            <p class="warning">Almost Full</p>
+            <a class="btn primary" href="charging.html">Start Charging</a>
+        </div>
+
+        <div class="location-card">
+            <h3>Marina Mall</h3>
+            <p>5 free ports</p>
+            <p class="available">Available</p>
+            <a class="btn primary" href="charging.html">Start Charging</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const map = L.map('realMap').setView([24.4539, 54.3773], 11);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+const pods = [
+    {
+        name: "ADU Main Campus",
+        coords: [24.435, 54.617],
+        status: "Available",
+        ports: "6 / 8",
+        temp: "24°C",
+        wait: "0 min"
+    },
+    {
+        name: "Corniche Beach",
+        coords: [24.467, 54.351],
+        status: "Busy",
+        ports: "0 / 8",
+        temp: "27°C",
+        wait: "12 min"
+    },
+    {
+        name: "Yas Island",
+        coords: [24.485, 54.607],
+        status: "Almost Full",
+        ports: "2 / 8",
+        temp: "25°C",
+        wait: "4 min"
+    },
+    {
+        name: "Marina Mall",
+        coords: [24.490, 54.382],
+        status: "Available",
+        ports: "5 / 8",
+        temp: "24°C",
+        wait: "0 min"
+    }
+];
+
+pods.forEach(pod => {
+    L.marker(pod.coords)
+    .addTo(map)
+    .bindPopup(`
+        <b>${pod.name}</b><br>
+        Status: ${pod.status}<br>
+        Free Ports: ${pod.ports}<br>
+        Temperature: ${pod.temp}<br>
+        Waiting Time: ${pod.wait}<br><br>
+        <a href="charging.html">Charge Here</a>
+    `);
+});
+</script>
+
+</body>
+</html>

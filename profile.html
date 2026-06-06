@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SunDock Profile</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{ background:#f4f8fc; }
+
+.history-card{
+    overflow-x:auto;
+}
+
+.header{
+    background:#0d2f66;
+    color:white;
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.profile-page{
+    padding:60px;
+}
+
+.profile-card,
+.history-card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+.profile-card h1{
+    color:#0d2f66;
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:30px;
+}
+
+.profile-box{
+    background:#f8fbff;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.profile-box h2{
+    color:#0d2f66;
+    font-size:38px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    color:#0d2f66;
+}
+
+.status{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+@media(max-width:900px){
+    .profile-grid{ grid-template-columns:1fr; }
+    .profile-page{ padding:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>👤 SunDock Profile</h2>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="map.html">Map</a>
+        <a href="charging.html">Charging</a>
+        <a href="payment.html">Payment</a>
+        <a href="index.html">Home</a>
+    </div>
+</div>
+
+<div class="profile-page">
+
+    <div class="profile-card">
+        <h1>Welcome, Yara</h1>
+        <p>Membership: <strong class="status">Student Plan Active</strong></p>
+        <p>Saved Payment: Visa ending in 2045</p>
+
+        <div class="profile-grid">
+            <div class="profile-box">
+                <h2>24</h2>
+                <p>Total Sessions</p>
+            </div>
+
+            <div class="profile-box">
+                <h2>560</h2>
+                <p>kWh Used</p>
+            </div>
+
+            <div class="profile-box">
+                <h2>1.2T</h2>
+                <p>CO₂ Saved</p>
+            </div>
+
+            <div class="profile-box">
+                <h2>3</h2>
+                <p>Emergency Uses</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-card">
+        <h2>Charging History</h2>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Session</th>
+                <th>Payment</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>6 Jun 2026</td>
+                <td>ADU Main Campus</td>
+                <td>22 minutes</td>
+                <td>Student Plan</td>
+                <td class="status">Complete</td>
+            </tr>
+
+            <tr>
+                <td>4 Jun 2026</td>
+                <td>Marina Mall</td>
+                <td>18 minutes</td>
+                <td>AED 3</td>
+                <td class="status">Complete</td>
+            </tr>
+
+            <tr>
+                <td>1 Jun 2026</td>
+                <td>Corniche Beach</td>
+                <td>Emergency Charge</td>
+                <td>Free</td>
+                <td class="status">Complete</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
